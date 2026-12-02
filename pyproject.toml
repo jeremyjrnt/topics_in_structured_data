@@ -1,0 +1,38 @@
+[project]
+name = "hw-structured-data"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jeremyjrnt" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=2.0.1",
+    "featuretools>=1.31,<2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=2.3.3,<3", # Woodwork uses pandas 2's stateful DataFrame accessor.
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "relbench>=3,<4",
+    "scikit-learn>=1.9.1",
+    "setuptools<82", # Featuretools and Woodwork import pkg_resources.
+    "xgboost>=3.2.0",
+]
+
+[project.scripts]
+hw-structured-data = "hw_structured_data:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
+
+[tool.uv]
+package = false
